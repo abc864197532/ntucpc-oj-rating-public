@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTUCPC OJ 難度表</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <nav class="site-nav" aria-label="頁面">
+      <a href="index.html" aria-current="page">題目</a>
+      <a href="tags.html">標籤</a>
+    </nav>
+    <h1>NTUCPC OJ 難度表</h1>
+    <p class="sub" id="subtitle"></p>
+  </header>
+  <section class="legend" aria-labelledby="legend-title">
+    <div class="legend-head">
+      <h2 id="legend-title">難度顏色</h2>
+      <span class="legend-hint">總難度大致對應的 Codeforces rating；思、實、知三個分項也用同一組顏色</span>
+    </div>
+    <ol class="legend-scale">
+      <li><span class="swatch d1">1</span><span class="cf">≤ 800</span></li>
+      <li><span class="swatch d2">2</span><span class="cf">800–1100</span></li>
+      <li><span class="swatch d3">3</span><span class="cf">1200–1400</span></li>
+      <li><span class="swatch d4">4</span><span class="cf">1500–1700</span></li>
+      <li><span class="swatch d5">5</span><span class="cf">1800–2000</span></li>
+      <li><span class="swatch d6">6</span><span class="cf">2100–2300</span></li>
+      <li><span class="swatch d7">7</span><span class="cf">2400–2600</span></li>
+      <li><span class="swatch d8">8</span><span class="cf">2700–2900</span></li>
+      <li><span class="swatch d9">9</span><span class="cf">3000–3300</span></li>
+      <li><span class="swatch d10">10</span><span class="cf">≥ 3400</span></li>
+    </ol>
+  </section>
+
+  <section class="filters" aria-label="篩選">
+    <div class="filter-row">
+      <label class="field grow">
+        <span>搜尋</span>
+        <input type="search" id="f-q" placeholder="題號、題名、標籤、題敘、理由">
+      </label>
+      <label class="field">
+        <span>來源</span>
+        <select id="f-tag"></select>
+      </label>
+      <label class="field">
+        <span>標籤</span>
+        <select id="f-topic"></select>
+      </label>
+      <label class="field">
+        <span>狀態</span>
+        <select id="f-status">
+          <option value="rated">已評分</option>
+          <option value="all">全部</option>
+          <option value="skipped">跳過</option>
+        </select>
+      </label>
+    </div>
+    <div class="filter-row">
+      <div class="field range" data-key="d"><span>總難度</span></div>
+      <div class="field range" data-key="t"><span>思維 T</span></div>
+      <div class="field range" data-key="i"><span>實作 I</span></div>
+      <div class="field range" data-key="k"><span>知識 K</span></div>
+      <label class="field toggle" title="評分者標為不確定的分項（如「T 4/5」）改用中間值 4.5、顯示為 4+，並重算總分">
+        <span>半級規則</span>
+        <span class="toggle-box"><input type="checkbox" id="f-half"> 開啟</span>
+      </label>
+      <button type="button" id="f-reset" class="btn">清除篩選</button>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-meta" id="table-meta"></div>
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-sort="id" class="num">題號</th>
+            <th data-sort="name">題名</th>
+            <th data-sort="difficulty" class="num" title="合併後的總難度">總</th>
+            <th data-sort="thinking" class="num" title="思維難度">思</th>
+            <th data-sort="implementation" class="num" title="實作難度">實</th>
+            <th data-sort="knowledge" class="num" title="知識門檻">知</th>
+            <th class="tech-head">標籤 <button type="button" id="tech-toggle" class="link-btn"></button></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    所有標籤見<a href="tags.html">標籤一覽</a>。
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
