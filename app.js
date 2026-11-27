@@ -23,7 +23,7 @@
   const DEFAULTS = {
     q: "", tag: "", topic: "", status: "rated",
     d: [1, 10], t: [1, 10], i: [1, 10], k: [1, 10],
-    sort: "id", dir: "asc", half: false,
+    sort: "id", dir: "asc", half: true,
   };
   const NUMERIC_SORT = new Set(["difficulty", "thinking", "implementation", "knowledge"]);
   const COLS = 7;
@@ -59,7 +59,8 @@
     const sort = params.get("sort");
     if (sort === "id" || sort === "name" || NUMERIC_SORT.has(sort)) s.sort = sort;
     if (params.get("dir") === "desc") s.dir = "desc";
-    if (params.get("half") === "1") s.half = true;
+    if (params.get("half") === "0") s.half = false;
+    else if (params.get("half") === "1") s.half = true;
     return s;
   }
 
@@ -68,7 +69,7 @@
     for (const key of ["q", "tag", "topic", "status", "sort", "dir"]) {
       if (state[key] !== DEFAULTS[key]) params.set(key, state[key]);
     }
-    if (state.half) params.set("half", "1");
+    if (!state.half) params.set("half", "0");
     for (const key of Object.keys(RANGE_KEYS)) {
       if (!isFullRange(state[key])) params.set(key, state[key].join("-"));
     }
