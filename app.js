@@ -323,9 +323,9 @@
   }
 
   // ---------- init ----------
-  const [r0, r1] = DATA.range || [];
+  const ranges = DATA.ranges || [];
   $("#subtitle").textContent =
-    `${r0 != null ? `第 ${r0}–${r1} 題 · ` : ""}已評分 ${N_RATED} 題、跳過 ${ROWS.length - N_RATED} 題`;
+    `${ranges.length ? `第 ${ranges.join("、")} 題 · ` : ""}已評分 ${N_RATED} 題、跳過 ${ROWS.length - N_RATED} 題`;
 
   buildControls();
   state = readHash();
