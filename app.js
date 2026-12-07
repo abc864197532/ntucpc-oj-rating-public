@@ -255,7 +255,7 @@
     const nRated = filtered.filter((r) => r.rated).length;
     $("#table-meta").textContent =
       `顯示 ${filtered.length} 題（已評分 ${nRated}、跳過 ${filtered.length - nRated}）· 點一列可展開題敘與評分理由` +
-      (state.half ? ` · 半級規則開啟：${N_HALF} 題的不確定分項改用中間值（4+ 表示介於 4 和 5）` : "");
+      (state.half ? ` · 半級規則開啟：${N_HALF} 題的不確定分項改用中間值（4+／5- 表示介於 4 和 5、分別偏 4／偏 5）` : "");
 
     if (!filtered.length) {
       $("#tbody").innerHTML = `<tr><td colspan="${COLS}" class="empty">沒有符合條件的題目</td></tr>`;
@@ -278,11 +278,13 @@
           : spoiler("顯示");
       }
       // T / I / K use the same 1-10 colors as the total, as smaller badges.
-      // A half point (an uncertain item between n and n+1) is shown as "n+".
+      // A half point (an uncertain item between n and n+1) is shown as "n+" (leaning n) or "(n+1)-" (leaning n+1).
       const sub = (field) => {
         if (!r.rated) return "";
         const v = score(r, field);
-        return `<span class="badge sm d${Math.floor(v)}">${Number.isInteger(v) ? v : `${Math.floor(v)}+`}</span>`;
+        if (Number.isInteger(v)) return `<span class="badge sm d${v}">${v}</span>`;
+        const base = r[field];
+        return `<span class="badge sm d${base}">${v > base ? `${base}+` : `${base}-`}</span>`;
       };
       const half = state.half && r.half;
       const d = r.rated ? score(r, "difficulty") : null;
