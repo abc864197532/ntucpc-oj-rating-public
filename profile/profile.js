@@ -379,9 +379,9 @@
     if (!uid) {
       status.className = "status error";
       status.textContent = "請輸入使用者 ID。";
-    } else if (!/^[A-Za-z0-9_.-]{1,64}$/.test(uid)) {
+    } else if (!/^(?!\.)(?!.*\.\.)[A-Za-z0-9_.-]{1,64}$/.test(uid)) {
       status.className = "status error";
-      status.textContent = "使用者 ID 只能包含英文字母、數字與 _ . -（最多 64 字）。";
+      status.textContent = "使用者 ID 只能包含英文字母、數字與 _ . -（最多 64 字，不能以 . 開頭或含 ..）。";
     } else {
       load(uid);
     }

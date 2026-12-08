@@ -16,7 +16,9 @@ Only the standard library is used. It is safe to expose to the internet:
     build_classes.py and this file stay private);
   - OJ lookups are cached, rate limited in total and per client, and run at most a few at a time,
     so the OJ never sees more than --oj-per-minute requests from this machine;
-  - concurrent connections and idle time per connection are capped.
+  - concurrent connections (overall and per address) and idle time per connection are capped;
+  - user IDs are checked (no "..", no leading "."), escaped in the OJ URL, and anything under /api/ answers
+    in JSON; pages get a Content-Security-Policy and may not be framed; control characters are escaped in the log.
 
     python3 profile/server.py [--port 8765]          # private repo: http://localhost:8765/
 
@@ -45,7 +47,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 BASE_URL = "https://oj.ntucpc.org"
 USER_AGENT = "ntucpc-oj-rating-profile/0.2 (+https://oj.ntucpc.org)"
-USER_ID = re.compile(r"^[A-Za-z0-9_.\-]{1,64}$")
+# OJ user IDs: letters, digits, _ . - ; not starting with "." and no ".." (path tricks such as ".." or ".hidden")
+USER_ID = re.compile(r"^(?!\.)(?!.*\.\.)[A-Za-z0-9_.\-]{1,64}$")
+API_ROOTS = ("/api/", "/profile/api/")   # anything under these answers in JSON, never as a page
 # Each problem cell on a TIOJ user page: <a class="text-success" href="/problems/12/submissions?...">
 CELL = re.compile(r'<a class="(text-[a-z]+)" href="/problems/(\d+)/submissions')
 NICK = re.compile(r"<h5>(.*?)</h5>\s*<h6>(.*?)</h6>", re.S)
@@ -77,6 +81,11 @@ CACHE_MAX = 2000         # cached users kept (least recently used dropped first)
 OJ_TIMEOUT = 20          # seconds for one OJ request
 OJ_PARALLEL = 3          # OJ requests in flight at once
 MAX_CONNECTIONS = 64     # connections handled at once; more are closed right away
+MAX_PER_IP = 16          # connections at once from one address (the proxy's, behind a proxy)
+# Pages may only load this site's own files and talk to this site (plus allowed API origins), and may not be framed.
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+       "connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f]")
 IDLE_TIMEOUT = 15        # seconds a connection may sit idle
 
 
@@ -139,7 +148,8 @@ def fetch_user(uid):
     if not _oj_limit.allow():
         raise TooBusy
     with _oj_slots:
-        req = urllib.request.Request(f"{BASE_URL}/users/{uid}", headers={"User-Agent": USER_AGENT})
+        url = f"{BASE_URL}/users/{urllib.parse.quote(uid, safe='')}"
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
             with _opener.open(req, timeout=OJ_TIMEOUT) as resp:
                 page = resp.read(4 << 20).decode("utf-8", "replace")
@@ -179,7 +189,7 @@ class Handler(BaseHTTPRequestHandler):
     allow_origins = ()     # sites whose pages may call /api from the browser (CORS)
 
     def client(self):
-        if self.trust_proxy:
+        if self.trust_proxy and getattr(self, "headers", None):
             # X-Real-IP is set by the proxy; in X-Forwarded-For only the last entry (added by our proxy) is trustworthy
             fwd = self.headers.get("X-Real-IP") or (self.headers.get("X-Forwarded-For") or "").split(",")[-1]
             if fwd.strip():
@@ -188,7 +198,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send(self, code, body, ctype, cache="no-cache", head=False, cors=False):
         self.send_response(code)
-        origin = self.headers.get("Origin", "")
+        origin = self.headers.get("Origin", "") if getattr(self, "headers", None) else ""
         if cors and origin in self.allow_origins:
             self.send_header("Access-Control-Allow-Origin", origin)
             self.send_header("Vary", "Origin")
@@ -197,6 +207,9 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Frame-Options", "DENY")
+        if ctype == "text/html":
+            self.send_header("Content-Security-Policy", CSP)
         self.end_headers()
         if not head:
             self.wfile.write(body)
@@ -207,6 +220,8 @@ class Handler(BaseHTTPRequestHandler):
     def _serve(self, head):
         path = urllib.parse.urlsplit(self.path).path
         api = next((p for p in API_PATHS if path.startswith(p)), None)
+        if not api and path.startswith(API_ROOTS):
+            return self._json(404, {"error": "找不到這個查詢"}, head)
         if api:
             uid = urllib.parse.unquote(path[len(api):])
             if not USER_ID.match(uid):
@@ -245,25 +260,46 @@ class Handler(BaseHTTPRequestHandler):
         self._serve(head=True)
 
     def log_message(self, fmt, *args):
-        # keep the log free of query strings and show the real client behind a proxy
-        print(f"{self.log_date_time_string()} {self.client()} {fmt % args}", flush=True)
+        # show the real client behind a proxy; escape control characters so a request cannot forge log lines
+        line = CONTROL.sub(lambda m: f"\\x{ord(m.group()):02x}", fmt % args)
+        print(f"{self.log_date_time_string()} {self.client()} {line}", flush=True)
 
 
 class Server(ThreadingHTTPServer):
     daemon_threads = True
     slots = threading.BoundedSemaphore(MAX_CONNECTIONS)
+    per_ip = {}
+    per_ip_lock = threading.Lock()
 
     def process_request(self, request, client_address):
-        if not self.slots.acquire(blocking=False):   # too many connections: drop this one
+        ip = client_address[0]
+        with self.per_ip_lock:
+            busy = self.per_ip.get(ip, 0) >= MAX_PER_IP
+            if not busy:
+                self.per_ip[ip] = self.per_ip.get(ip, 0) + 1
+        if busy:                                       # one address holding too many connections
+            self.shutdown_request(request)
+            return
+        if not self.slots.acquire(blocking=False):   # too many connections overall: drop this one
+            self._release_ip(ip)
             self.shutdown_request(request)
             return
         super().process_request(request, client_address)
+
+    def _release_ip(self, ip):
+        with self.per_ip_lock:
+            n = self.per_ip.get(ip, 1) - 1
+            if n > 0:
+                self.per_ip[ip] = n
+            else:
+                self.per_ip.pop(ip, None)
 
     def process_request_thread(self, request, client_address):
         try:
             super().process_request_thread(request, client_address)
         finally:
             self.slots.release()
+            self._release_ip(client_address[0])
 
 
 def main():
