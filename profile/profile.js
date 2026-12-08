@@ -72,6 +72,9 @@
     $("#go").disabled = true;
     try {
       const resp = await fetch(apiUrl(uid));
+      if (!(resp.headers.get("Content-Type") || "").includes("application/json")) {
+        throw new Error("查詢服務沒有啟動。這個頁面要用 python3 server.py 開啟網站才能查詢。");
+      }
       const data = await resp.json();
       if (seq !== loadSeq) return;
       if (!resp.ok) throw new Error(data.error || `HTTP ${resp.status}`);
