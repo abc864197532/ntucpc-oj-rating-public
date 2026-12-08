@@ -171,7 +171,7 @@
      "name": "Class 4",
      "criteria": "總難度 4.4–5.1",
      "color": 4,
-     "candidates": 143,
+     "candidates": 144,
      "draft": false,
      "need": 12,
      "problems": [
@@ -523,7 +523,7 @@
      "name": "思維 3",
      "criteria": "思維 T5、知識 K ≤ 5",
      "color": 5,
-     "candidates": 126,
+     "candidates": 127,
      "draft": false,
      "need": 12,
      "problems": [
