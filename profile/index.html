@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NTUCPC OJ 解題分析</title>
+<meta name="profile-api" content="off">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="profile.css">
+</head>
+<body>
+<div class="page">
+  <header class="page-head">
+    <nav class="site-nav" aria-label="頁面">
+      <a href="../index.html">題目</a>
+      <a href="../tags.html">標籤</a>
+      <a href="./" aria-current="page">解題分析</a>
+    </nav>
+    <h1>NTUCPC OJ 解題分析</h1>
+    <p class="sub">輸入 OJ 使用者 ID，整理此人已 AC 的題目中最難的前 N 題（N 可選 25／50／100；總難度、思維、實作、知識各一份）。</p>
+  </header>
+
+  <form class="filters" id="query-form" autocomplete="off">
+    <div class="filter-row">
+      <label class="field grow">
+        <span>使用者 ID</span>
+        <input type="text" id="uid" placeholder="例如 shik" required pattern="[A-Za-z0-9_.\-]{1,64}" spellcheck="false">
+      </label>
+      <label class="field toggle">
+        <span>半級規則</span>
+        <span class="toggle-box"><input type="checkbox" id="half" checked> 啟用</span>
+      </label>
+      <div class="field">
+        <span>題數 N</span>
+        <div class="seg" id="n-seg" role="group" aria-label="取前幾題">
+          <button type="button" data-n="25" aria-pressed="false">25</button>
+          <button type="button" data-n="50" aria-pressed="true">50</button>
+          <button type="button" data-n="100" aria-pressed="false">100</button>
+        </div>
+      </div>
+      <button class="btn primary" type="submit" id="go">查詢</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </form>
+
+  <div id="result" hidden>
+    <section class="card user-card">
+      <div class="user-line">
+        <h2 id="user-name"></h2>
+        <a id="user-link" target="_blank" rel="noopener">OJ 個人頁 ↗</a>
+      </div>
+      <dl class="facts" id="facts"></dl>
+    </section>
+
+    <nav class="seg view-tabs" id="view-tabs" aria-label="檢視">
+      <button type="button" data-view="top" aria-pressed="true">難題分析</button>
+      <button type="button" data-view="class" aria-pressed="false">Class 進度</button>
+    </nav>
+
+    <div id="panel-class" hidden>
+      <p class="class-note" id="class-note"></p>
+      <div id="tracks"></div>
+    </div>
+
+    <div id="panel-top">
+    <section class="tiles" id="tiles" aria-label="前 N 題平均"></section>
+
+    <div class="charts">
+      <section class="card chart-card">
+        <div class="card-head">
+          <h3 id="dist-title">等級分布</h3>
+          <div class="legend-inline">
+            <span><i class="key solid"></i><span id="top-key">前 50 題</span></span>
+            <span><i class="key faded"></i>其餘 AC 題</span>
+          </div>
+        </div>
+        <div class="chart" id="dist-chart"></div>
+      </section>
+      <section class="card chart-card">
+        <div class="card-head">
+          <h3 id="curve-title">前 N 題曲線</h3>
+          <span class="card-hint">依名次排列，每點一題；灰線為全站前 N 題</span>
+        </div>
+        <div class="chart" id="curve-chart"></div>
+      </section>
+    </div>
+
+    <section class="card table-card">
+      <div class="table-meta" id="table-meta"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="num">名次</th>
+              <th class="num">#</th>
+              <th>題目</th>
+              <th class="num" data-dim="difficulty">總</th>
+              <th class="num" data-dim="thinking">思</th>
+              <th class="num" data-dim="implementation">實</th>
+              <th class="num" data-dim="knowledge">知</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+    </div>
+  </div>
+
+  <footer class="page-foot">
+    解題狀況即時讀取自 OJ 使用者頁（綠色＝AC）；難度取自 NTUCPC OJ 難度表，未評分或跳過的題目不列入排名。「全站上限」＝把所有已評分題目都解完時的前 N 題平均。同分時依總難度、再依題號排序。
+  </footer>
+</div>
+<div class="tip" id="tip" hidden></div>
+<script src="../data.js"></script>
+<script src="profile.js"></script>
+</body>
+</html>
