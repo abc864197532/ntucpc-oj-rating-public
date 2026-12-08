@@ -64,14 +64,22 @@
 
   // ---------- fetching ----------
   let loadSeq = 0;   // only the latest query may update the page
+  // Same rule as the server; checked here too because the browser would resolve "." and ".." in the URL itself.
+  const USER_ID = /^(?!\.)(?!.*\.\.)[A-Za-z0-9_.-]{1,64}$/;
   async function load(uid) {
     const seq = ++loadSeq;
     const status = $("#status");
+    if (!USER_ID.test(uid)) {
+      status.className = "status error";
+      status.textContent = uid ? "使用者 ID 只能包含英文字母、數字與 _ . -（最多 64 字，不能以 . 開頭或含 ..）。"
+        : "請輸入使用者 ID。";
+      return;
+    }
     status.className = "status";
     status.textContent = `正在讀取 ${uid} 的解題狀況…`;
     $("#go").disabled = true;
     try {
-      const resp = await fetch(apiUrl(uid));
+      const resp = await fetch(apiUrl(uid), { cache: "no-store" });
       if (!(resp.headers.get("Content-Type") || "").includes("application/json")) {
         throw new Error("查詢服務沒有啟動。這個頁面要用 python3 server.py 開啟網站才能查詢。");
       }
@@ -375,16 +383,7 @@
     e.preventDefault();
     const uid = $("#uid").value.trim();
     $("#uid").value = uid;
-    const status = $("#status");
-    if (!uid) {
-      status.className = "status error";
-      status.textContent = "請輸入使用者 ID。";
-    } else if (!/^(?!\.)(?!.*\.\.)[A-Za-z0-9_.-]{1,64}$/.test(uid)) {
-      status.className = "status error";
-      status.textContent = "使用者 ID 只能包含英文字母、數字與 _ . -（最多 64 字，不能以 . 開頭或含 ..）。";
-    } else {
-      load(uid);
-    }
+    load(uid);
   });
   document.querySelectorAll("#n-seg button").forEach((b) => b.addEventListener("click", () => setN(+b.dataset.n)));
   function setN(n) {
