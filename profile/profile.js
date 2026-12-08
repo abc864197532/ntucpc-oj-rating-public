@@ -374,7 +374,17 @@
   $("#query-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const uid = $("#uid").value.trim();
-    if (uid) load(uid);
+    $("#uid").value = uid;
+    const status = $("#status");
+    if (!uid) {
+      status.className = "status error";
+      status.textContent = "請輸入使用者 ID。";
+    } else if (!/^[A-Za-z0-9_.-]{1,64}$/.test(uid)) {
+      status.className = "status error";
+      status.textContent = "使用者 ID 只能包含英文字母、數字與 _ . -（最多 64 字）。";
+    } else {
+      load(uid);
+    }
   });
   document.querySelectorAll("#n-seg button").forEach((b) => b.addEventListener("click", () => setN(+b.dataset.n)));
   function setN(n) {
