@@ -255,7 +255,7 @@
     const nRated = filtered.filter((r) => r.rated).length;
     $("#table-meta").textContent =
       `顯示 ${filtered.length} 題（已評分 ${nRated}、跳過 ${filtered.length - nRated}）· 點一列可展開題敘與評分理由` +
-      (state.half ? ` · 半級規則開啟：${N_HALF} 題的不確定分項改用中間值（4+／5- 表示介於 4 和 5、分別偏 4／偏 5）` : "");
+      (state.half ? ` · 半級規則開啟：${N_HALF} 題的不確定分項改用三分位（4+＝4⅓、5-＝4⅔，介於 4 和 5、分別偏 4／偏 5）` : "");
 
     if (!filtered.length) {
       $("#tbody").innerHTML = `<tr><td colspan="${COLS}" class="empty">沒有符合條件的題目</td></tr>`;

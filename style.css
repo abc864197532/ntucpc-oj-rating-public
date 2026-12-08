@@ -312,6 +312,6 @@ td.count-cell { color: var(--text-2); }
 
 /* 半級規則 toggle */
 .field.toggle .toggle-box { display: flex; align-items: center; gap: 6px; min-height: 34px; color: var(--text); cursor: pointer; white-space: nowrap; }
-.field.toggle input { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent); }
+.field.toggle .toggle-box input { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent); }  /* beats the mobile 100%-width rule */
 .unc { margin: 0; padding-left: 18px; color: var(--text-2); }
 .unc li + li { margin-top: 4px; }
