@@ -331,7 +331,7 @@
         return `<li class="class-row${s.passed ? " passed" : ""}">
           <button type="button" class="class-head" data-key="${key}" aria-expanded="${open}">
             <span class="class-badge d${c.color}">${esc(c.name)}</span>
-            <span class="crit">${esc(c.criteria)}${c.draft ? ` <span class="draft" title="尚未人工選題，題單之後會更換">初選</span>` : ""}</span>
+            <span class="crit">${esc(c.criteria)}</span>
             <span class="prog" title="刻線為門檻 ${c.need} 題">
               <i style="width:${(s.done / s.total) * 100}%"></i><b style="left:${(c.need / s.total) * 100}%"></b>
             </span>
