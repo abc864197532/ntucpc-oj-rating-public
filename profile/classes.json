@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09",
+ "generated": "2026-12-10",
  "threshold": 0.6,
  "tracks": [
   {
@@ -12,7 +12,7 @@
      "name": "Class 1",
      "criteria": "總難度 2.0–2.9",
      "color": 2,
-     "candidates": 206,
+     "candidates": 216,
      "draft": false,
      "need": 12,
      "problems": [
@@ -43,7 +43,7 @@
      "name": "Class 2",
      "criteria": "總難度 3.0–3.6",
      "color": 3,
-     "candidates": 395,
+     "candidates": 414,
      "draft": false,
      "need": 12,
      "problems": [
@@ -74,7 +74,7 @@
      "name": "Class 3",
      "criteria": "總難度 3.7–4.3",
      "color": 4,
-     "candidates": 248,
+     "candidates": 259,
      "draft": false,
      "need": 12,
      "problems": [
@@ -105,7 +105,7 @@
      "name": "Class 4",
      "criteria": "總難度 4.4–5.1",
      "color": 4,
-     "candidates": 165,
+     "candidates": 169,
      "draft": false,
      "need": 12,
      "problems": [
@@ -136,7 +136,7 @@
      "name": "Class 5",
      "criteria": "總難度 5.2–5.9",
      "color": 5,
-     "candidates": 114,
+     "candidates": 117,
      "draft": false,
      "need": 12,
      "problems": [
@@ -167,7 +167,7 @@
      "name": "Class 6",
      "criteria": "總難度 6.0–6.7",
      "color": 6,
-     "candidates": 55,
+     "candidates": 59,
      "draft": false,
      "need": 12,
      "problems": [
@@ -198,7 +198,7 @@
      "name": "Class 7",
      "criteria": "總難度 6.8–7.9",
      "color": 7,
-     "candidates": 46,
+     "candidates": 48,
      "draft": false,
      "need": 9,
      "problems": [
@@ -254,7 +254,7 @@
      "name": "思維 1",
      "criteria": "思維 T3、知識 K ≤ 5",
      "color": 3,
-     "candidates": 404,
+     "candidates": 423,
      "draft": false,
      "need": 12,
      "problems": [
@@ -285,7 +285,7 @@
      "name": "思維 2",
      "criteria": "思維 T4、知識 K ≤ 5",
      "color": 4,
-     "candidates": 297,
+     "candidates": 312,
      "draft": false,
      "need": 12,
      "problems": [
@@ -316,7 +316,7 @@
      "name": "思維 3",
      "criteria": "思維 T5、知識 K ≤ 5",
      "color": 5,
-     "candidates": 144,
+     "candidates": 148,
      "draft": false,
      "need": 12,
      "problems": [
@@ -347,7 +347,7 @@
      "name": "思維 4",
      "criteria": "思維 T6、知識 K ≤ 5",
      "color": 6,
-     "candidates": 24,
+     "candidates": 27,
      "draft": false,
      "need": 9,
      "problems": [
@@ -406,7 +406,7 @@
      "name": "實作 1",
      "criteria": "實作 I3，且 I ≥ T、I ≥ K − 1",
      "color": 3,
-     "candidates": 179,
+     "candidates": 192,
      "draft": true,
      "need": 12,
      "problems": [
@@ -419,15 +419,15 @@
       1008,
       1010,
       1044,
-      1237,
       1274,
       1461,
       494,
       15,
+      18,
       328,
-      369,
       614,
       781,
+      1378,
       1465,
       1480
      ]
@@ -437,7 +437,7 @@
      "name": "實作 2",
      "criteria": "實作 I4，且 I ≥ T、I ≥ K − 1",
      "color": 4,
-     "candidates": 91,
+     "candidates": 95,
      "draft": true,
      "need": 12,
      "problems": [
@@ -446,21 +446,21 @@
       1479,
       14,
       822,
-      1012,
       1311,
       120,
       704,
+      711,
       850,
       949,
-      1267,
+      1376,
       1006,
+      1366,
       214,
       265,
       282,
       382,
       441,
-      1101,
-      1168
+      1101
      ]
     },
     {
@@ -468,23 +468,23 @@
      "name": "實作 3",
      "criteria": "實作 I5，且 I ≥ T、I ≥ K − 1",
      "color": 5,
-     "candidates": 42,
+     "candidates": 43,
      "draft": true,
      "need": 9,
      "problems": [
       319,
+      1013,
       1278,
       56,
-      905,
       1470,
       1104,
       1256,
       283,
       1055,
       1516,
+      164,
       221,
       178,
-      385,
       1340,
       183
      ]
@@ -494,15 +494,15 @@
      "name": "實作 4",
      "criteria": "實作 I6，且 I ≥ T、I ≥ K − 1",
      "color": 6,
-     "candidates": 25,
+     "candidates": 26,
      "draft": true,
      "need": 9,
      "problems": [
       1298,
       1199,
       332,
+      1069,
       41,
-      121,
       169,
       270,
       360,
@@ -520,7 +520,7 @@
      "name": "實作 5",
      "criteria": "實作 I ≥ 7，且 I ≥ T、I ≥ K − 1",
      "color": 7,
-     "candidates": 39,
+     "candidates": 41,
      "draft": false,
      "need": 9,
      "problems": [
