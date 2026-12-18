@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-19",
  "threshold": 0.6,
  "tracks": [
   {
@@ -43,7 +43,7 @@
      "name": "Class 2",
      "criteria": "總難度 3.0–3.6",
      "color": 3,
-     "candidates": 414,
+     "candidates": 415,
      "draft": false,
      "need": 12,
      "problems": [
@@ -105,10 +105,11 @@
      "name": "Class 4",
      "criteria": "總難度 4.4–5.1",
      "color": 4,
-     "candidates": 169,
+     "candidates": 168,
      "draft": false,
      "need": 12,
      "problems": [
+      810,
       253,
       685,
       124,
@@ -123,7 +124,6 @@
       35,
       42,
       406,
-      810,
       950,
       52,
       386,
@@ -167,7 +167,7 @@
      "name": "Class 6",
      "criteria": "總難度 6.0–6.7",
      "color": 6,
-     "candidates": 59,
+     "candidates": 58,
      "draft": false,
      "need": 12,
      "problems": [
@@ -198,13 +198,12 @@
      "name": "Class 7",
      "criteria": "總難度 6.8–7.9",
      "color": 7,
-     "candidates": 48,
+     "candidates": 49,
      "draft": false,
      "need": 9,
      "problems": [
       110,
       134,
-      1517,
       129,
       967,
       1422,
@@ -216,7 +215,8 @@
       427,
       20,
       211,
-      458
+      458,
+      1517
      ]
     },
     {
@@ -254,7 +254,7 @@
      "name": "思維 1",
      "criteria": "思維 T3、知識 K ≤ 5",
      "color": 3,
-     "candidates": 423,
+     "candidates": 424,
      "draft": false,
      "need": 12,
      "problems": [
@@ -264,19 +264,19 @@
       934,
       1458,
       1459,
-      11,
       130,
       1106,
       1477,
+      11,
       707,
       852,
       1041,
       1068,
+      803,
       960,
       1435,
       387,
       471,
-      803,
       170
      ]
     },
@@ -285,7 +285,7 @@
      "name": "思維 2",
      "criteria": "思維 T4、知識 K ≤ 5",
      "color": 4,
-     "candidates": 312,
+     "candidates": 311,
      "draft": false,
      "need": 12,
      "problems": [
@@ -316,7 +316,7 @@
      "name": "思維 3",
      "criteria": "思維 T5、知識 K ≤ 5",
      "color": 5,
-     "candidates": 148,
+     "candidates": 147,
      "draft": false,
      "need": 12,
      "problems": [
@@ -347,13 +347,12 @@
      "name": "思維 4",
      "criteria": "思維 T6、知識 K ≤ 5",
      "color": 6,
-     "candidates": 27,
+     "candidates": 26,
      "draft": false,
      "need": 9,
      "problems": [
       25,
       429,
-      913,
       964,
       1066,
       1423,
@@ -365,7 +364,8 @@
       942,
       1472,
       1085,
-      460
+      460,
+      913
      ]
     },
     {
@@ -373,7 +373,7 @@
      "name": "思維 5",
      "criteria": "思維 T ≥ 7、知識 K ≤ 5",
      "color": 7,
-     "candidates": 23,
+     "candidates": 25,
      "draft": false,
      "need": 9,
      "problems": [
@@ -410,24 +410,24 @@
      "draft": true,
      "need": 12,
      "problems": [
-      874,
       492,
       664,
-      12,
-      303,
-      635,
+      801,
+      11,
+      244,
+      879,
       1008,
       1010,
       1044,
       1274,
-      1461,
       494,
       15,
       18,
+      304,
       328,
       614,
       781,
-      1378,
+      1364,
       1465,
       1480
      ]
@@ -524,7 +524,6 @@
      "draft": false,
      "need": 9,
      "problems": [
-      1517,
       1023,
       1400,
       440,
@@ -533,6 +532,7 @@
       1076,
       20,
       370,
+      1517,
       181,
       1449,
       1424,
