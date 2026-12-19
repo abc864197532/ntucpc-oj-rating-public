@@ -167,7 +167,7 @@
      "name": "Class 6",
      "criteria": "總難度 6.0–6.7",
      "color": 6,
-     "candidates": 58,
+     "candidates": 61,
      "draft": false,
      "need": 12,
      "problems": [
@@ -198,7 +198,7 @@
      "name": "Class 7",
      "criteria": "總難度 6.8–7.9",
      "color": 7,
-     "candidates": 49,
+     "candidates": 47,
      "draft": false,
      "need": 9,
      "problems": [
@@ -210,13 +210,13 @@
       440,
       944,
       968,
-      58,
       267,
       427,
       20,
       211,
       458,
-      1517
+      1517,
+      58
      ]
     },
     {
@@ -224,22 +224,22 @@
      "name": "Class 8",
      "criteria": "總難度 8.0 以上",
      "color": 8,
-     "candidates": 29,
+     "candidates": 28,
      "draft": false,
      "need": 8,
      "problems": [
+      1513,
+      901,
       2,
       1399,
       1439,
       1452,
-      1513,
       7,
       168,
       969,
+      5,
       1084,
-      10,
-      901,
-      5
+      10
      ]
     }
    ]
@@ -347,7 +347,7 @@
      "name": "思維 4",
      "criteria": "思維 T6、知識 K ≤ 5",
      "color": 6,
-     "candidates": 26,
+     "candidates": 29,
      "draft": false,
      "need": 9,
      "problems": [
@@ -373,10 +373,12 @@
      "name": "思維 5",
      "criteria": "思維 T ≥ 7、知識 K ≤ 5",
      "color": 7,
-     "candidates": 25,
+     "candidates": 21,
      "draft": false,
      "need": 9,
      "problems": [
+      111,
+      923,
       9,
       936,
       1431,
@@ -384,14 +386,12 @@
       927,
       1040,
       459,
-      111,
-      923,
       1398,
       1399,
       1439,
       1452,
-      3,
-      262
+      262,
+      3
      ]
     }
    ]
@@ -494,24 +494,24 @@
      "name": "實作 4",
      "criteria": "實作 I6，且 I ≥ T、I ≥ K − 1",
      "color": 6,
-     "candidates": 26,
+     "candidates": 27,
      "draft": true,
      "need": 9,
      "problems": [
       1298,
       1199,
       332,
-      1069,
       41,
       169,
+      245,
       270,
-      360,
       137,
       1208,
       460,
       1462,
       134,
       359,
+      967,
       968
      ]
     },
