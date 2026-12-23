@@ -315,3 +315,35 @@ td.count-cell { color: var(--text-2); }
 .field.toggle .toggle-box input { width: auto; min-height: 0; padding: 0; margin: 0; accent-color: var(--accent); }  /* beats the mobile 100%-width rule */
 .unc { margin: 0; padding-left: 18px; color: var(--text-2); }
 .unc li + li { margin-top: 4px; }
+
+/* Step-by-step T breakdown & I details */
+.step-list { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+.step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.step-lv {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.65;
+  white-space: nowrap;
+}
+.step-lv.lv-0 { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.step-lv.lv-1 { background: color-mix(in srgb, var(--d3) 18%, transparent); color: var(--text); }
+.step-lv.lv-2 { background: color-mix(in srgb, var(--d4) 18%, transparent); color: var(--text); }
+.step-lv.lv-3 { background: color-mix(in srgb, var(--d5) 22%, transparent); color: var(--text); }
+.step-lv.lv-4 { background: color-mix(in srgb, var(--d7) 22%, transparent); color: var(--text); }
+.step-lv.lv-5 { background: color-mix(in srgb, var(--d8) 28%, transparent); color: var(--text); }
+.step-text { flex: 1 1 240px; }
+.step-nat {
+  margin: 3px 0 0 2px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+  color: var(--text-2);
+  font-size: 12px;
+  display: grid;
+  gap: 2px;
+}
+.impl-meta { color: var(--text); font-size: 13px; }
+.impl-risks { margin: 4px 0 0; padding-left: 18px; color: var(--text-2); font-size: 12.5px; }
+.impl-risks li + li { margin-top: 2px; }

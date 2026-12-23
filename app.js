@@ -304,10 +304,46 @@
           <td class="tech-cell">${techCell}</td>
         </tr>`);
       if (open) {
+        const stepClass = (lvl) => {
+          if (lvl.startsWith("顯然") || lvl.startsWith("套路")) return "lv-0";
+          if (lvl.startsWith("輕微")) return "lv-1";
+          if (lvl.startsWith("不顯然")) return "lv-2";
+          if (lvl.startsWith("較難")) return "lv-3";
+          if (lvl.startsWith("困難")) return "lv-4";
+          if (lvl.startsWith("極難")) return "lv-5";
+          return "lv-0";
+        };
+        const renderSteps = (steps) => `<ol class="step-list">${steps.map(([text, lvl, nat]) => {
+          const detail = nat
+            ? `<div class="step-nat">${nat.split("；").map((seg) => `<div>${esc(seg.trim())}</div>`).join("")}</div>`
+            : "";
+          return `<li><div class="step-head"><span class="step-lv ${stepClass(lvl)}">${esc(lvl)}</span><span class="step-text">${esc(text)}</span></div>${detail}</li>`;
+        }).join("")}</ol>`;
+        const renderImpl = (info) => {
+          const parts = [`實質約 ${info.lines} 行（行數基準 I${info.base}${info.pure ? "，純樣板 −1 級" : ""}）`];
+          const rc = info.riskCount || 0;
+          const bump = rc >= 5 ? "（+2 級）" : rc >= 3 ? "（+1 級）" : "";
+          parts.push(`風險 ${rc} 項${bump}`);
+          if (info.search) parts.push("搜尋代構造重試（+1 級）");
+          const list = info.risks && info.risks.length
+            ? `<ul class="impl-risks">${info.risks.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+            : "";
+          return `<p class="impl-meta">${esc(parts.join(" · "))}</p>${list}`;
+        };
         let reason;
-        if (!r.rated) reason = `<div><h4>跳過原因</h4><p>${esc(r.skipped)}</p></div>`;
-        else if (visible) reason = `<div><h4>評分理由</h4><p>${esc(r.reason)}</p></div>`;
-        else reason = `<div><h4>評分理由</h4><p>${spoiler("顯示評分理由（含解法）")}</p></div>`;
+        if (!r.rated) {
+          reason = `<div><h4>跳過原因</h4><p>${esc(r.skipped)}</p></div>`;
+        } else if (visible) {
+          reason = `<div><h4>評分理由</h4><p>${esc(r.reason)}</p></div>`;
+          if (r.steps && r.steps.length) {
+            reason += `<div><h4>思維步驟（T${r.thinking}）</h4>${renderSteps(r.steps)}</div>`;
+          }
+          if (r.implInfo) {
+            reason += `<div><h4>實作難度（I${r.implementation}）</h4>${renderImpl(r.implInfo)}</div>`;
+          }
+        } else {
+          reason = `<div><h4>評分理由</h4><p>${spoiler("顯示評分理由（含解法）")}</p></div>`;
+        }
         if (half) {
           reason += visible
             ? `<div><h4>不確定的分項</h4><ul class="unc">${r.half.uncertain.map((u) => `<li>${esc(u)}</li>`).join("")}</ul></div>`
