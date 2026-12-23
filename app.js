@@ -9,7 +9,7 @@
       p.name,
       (p.topics || []).join(" "),
       p.brief || "",
-      p.reason || "",
+      (p.steps || []).map((s) => s[0]).join(" "),
       p.skipped || "",
       (p.tags || []).join(" "),
     ].join("\n").toLowerCase(),
@@ -254,7 +254,7 @@
   function renderTable() {
     const nRated = filtered.filter((r) => r.rated).length;
     $("#table-meta").textContent =
-      `顯示 ${filtered.length} 題（已評分 ${nRated}、跳過 ${filtered.length - nRated}）· 點一列可展開題敘與評分理由` +
+      `顯示 ${filtered.length} 題（已評分 ${nRated}、跳過 ${filtered.length - nRated}）· 點一列可展開題敘與評分細節` +
       (state.half ? ` · 半級規則開啟：${N_HALF} 題的不確定分項改用三分位（4+＝4⅓、5-＝4⅔，介於 4 和 5、分別偏 4／偏 5）` : "");
 
     if (!filtered.length) {
@@ -267,7 +267,7 @@
       const open = expanded.has(r.id);
       const visible = showAllTech || revealed.has(r.id);
       const spoiler = (label) =>
-        `<button type="button" class="spoiler" data-reveal="${r.id}" aria-label="顯示第 ${r.id} 題的標籤與評分理由">${label}</button>`;
+        `<button type="button" class="spoiler" data-reveal="${r.id}" aria-label="顯示第 ${r.id} 題的標籤與評分細節">${label}</button>`;
       const tags = r.tags.map((t) =>
         `<button type="button" class="chip${state.tag === t ? " on" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
       let techCell = "";
@@ -330,19 +330,21 @@
             : "";
           return `<p class="impl-meta">${esc(parts.join(" · "))}</p>${list}`;
         };
-        let reason;
+        let reason = "";
         if (!r.rated) {
           reason = `<div><h4>跳過原因</h4><p>${esc(r.skipped)}</p></div>`;
         } else if (visible) {
-          reason = `<div><h4>評分理由</h4><p>${esc(r.reason)}</p></div>`;
           if (r.steps && r.steps.length) {
             reason += `<div><h4>思維步驟（T${r.thinking}）</h4>${renderSteps(r.steps)}</div>`;
           }
           if (r.implInfo) {
             reason += `<div><h4>實作難度（I${r.implementation}）</h4>${renderImpl(r.implInfo)}</div>`;
           }
+          if (!reason) {
+            reason = `<div><h4>評分細節</h4><p>（無步驟紀錄）</p></div>`;
+          }
         } else {
-          reason = `<div><h4>評分理由</h4><p>${spoiler("顯示評分理由（含解法）")}</p></div>`;
+          reason = `<div><h4>評分細節</h4><p>${spoiler("顯示思維步驟與實作難度（含解法）")}</p></div>`;
         }
         if (half) {
           reason += visible
