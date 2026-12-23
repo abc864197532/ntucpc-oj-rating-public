@@ -43,7 +43,7 @@
      "name": "Class 2",
      "criteria": "總難度 3.0–3.6",
      "color": 3,
-     "candidates": 427,
+     "candidates": 431,
      "draft": false,
      "need": 12,
      "problems": [
@@ -74,7 +74,7 @@
      "name": "Class 3",
      "criteria": "總難度 3.7–4.3",
      "color": 4,
-     "candidates": 271,
+     "candidates": 265,
      "draft": false,
      "need": 12,
      "problems": [
@@ -136,7 +136,7 @@
      "name": "Class 5",
      "criteria": "總難度 5.2–5.9",
      "color": 5,
-     "candidates": 116,
+     "candidates": 118,
      "draft": false,
      "need": 12,
      "problems": [
@@ -254,7 +254,7 @@
      "name": "思維 1",
      "criteria": "思維 T3、知識 K ≤ 5",
      "color": 3,
-     "candidates": 430,
+     "candidates": 433,
      "draft": false,
      "need": 12,
      "problems": [
@@ -285,19 +285,18 @@
      "name": "思維 2",
      "criteria": "思維 T4、知識 K ≤ 5",
      "color": 4,
-     "candidates": 346,
+     "candidates": 340,
      "draft": false,
      "need": 12,
      "problems": [
+      125,
       101,
       116,
       766,
       1038,
       1075,
       1434,
-      125,
       773,
-      1056,
       1508,
       113,
       375,
@@ -308,7 +307,8 @@
       45,
       214,
       184,
-      194
+      194,
+      1056
      ]
     },
     {
@@ -316,7 +316,7 @@
      "name": "思維 3",
      "criteria": "思維 T5、知識 K ≤ 5",
      "color": 5,
-     "candidates": 100,
+     "candidates": 103,
      "draft": false,
      "need": 12,
      "problems": [
@@ -406,7 +406,7 @@
      "name": "實作 1",
      "criteria": "實作 I3，且 I ≥ T、I ≥ K − 1",
      "color": 3,
-     "candidates": 149,
+     "candidates": 152,
      "draft": true,
      "need": 12,
      "problems": [
@@ -437,7 +437,7 @@
      "name": "實作 2",
      "criteria": "實作 I4，且 I ≥ T、I ≥ K − 1",
      "color": 4,
-     "candidates": 61,
+     "candidates": 62,
      "draft": true,
      "need": 12,
      "problems": [
